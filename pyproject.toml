@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nextgenalert-linux-security-audit"
+version = "1.0.0b1"
+description = "Cross-distribution Linux security auditing with professional HTML and JSON reporting."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Faruk Ahmed" }
+]
+keywords = [
+  "linux",
+  "security",
+  "audit",
+  "hardening",
+  "ubuntu",
+  "debian",
+  "rhel",
+  "rocky-linux",
+  "almalinux"
+]
+
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security"
+]
+
+dependencies = []
+
+[project.scripts]
+nextgenalert = "nextgenalert.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["nextgenalert*"]
+
+
+[tool.setuptools.package-data]
+nextgenalert = [
+    "templates/*",
+    "assets/*",
+]

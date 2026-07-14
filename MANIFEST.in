@@ -1,0 +1,2 @@
+recursive-include nextgenalert/templates *
+recursive-include nextgenalert/assets *

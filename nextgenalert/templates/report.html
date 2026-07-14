@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>$PRODUCT_NAME Report</title>
+    <style>
+$REPORT_CSS
+    </style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="container">
+        <div class="brand-row">
+            <div class="brand">NextGenAlert</div>
+            <div class="edition">Community Edition</div>
+        </div>
+
+        <h1>Linux Security Audit Report</h1>
+
+        <div class="hero-subtitle">
+            Point-in-time Linux security posture assessment with
+            evidence-based findings and distribution-aware guidance.
+        </div>
+    </div>
+</header>
+
+<main class="container dashboard">
+
+    <aside class="card score-card">
+        <div class="score-label">Security score</div>
+
+        <div
+            class="score-ring"
+            style="--score: $SECURITY_SCORE; --score-color: $SCORE_COLOR;"
+        >
+            <div class="score-value">
+                $SECURITY_SCORE
+                <small>out of 100</small>
+            </div>
+        </div>
+
+        <div class="risk-badge">$RISK_LEVEL Risk</div>
+
+        <div class="security-grade">
+            Security Grade
+            <strong>$SECURITY_GRADE</strong>
+        </div>
+
+        <div class="score-method">
+            <div class="score-method-title">How this score is calculated</div>
+
+            <p>
+                NextGenAlert uses a normalized weighted percentage so the
+                result remains comparable as additional checks are added.
+            </p>
+
+            <div class="score-credit-grid">
+                <div>
+                    <strong>PASS</strong>
+                    <span>100% credit</span>
+                </div>
+
+                <div>
+                    <strong>REVIEW</strong>
+                    <span>75% credit</span>
+                </div>
+
+                <div>
+                    <strong>UNKNOWN</strong>
+                    <span>50% credit</span>
+                </div>
+
+                <div>
+                    <strong>FAIL</strong>
+                    <span>0% credit</span>
+                </div>
+            </div>
+
+            <p class="score-method-note">
+                Critical and high-severity controls carry more weight.
+                Informational and not-applicable findings do not affect
+                the score.
+            </p>
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric">
+                <strong>$PASS_COUNT</strong>
+                <span>Passed</span>
+            </div>
+
+            <div class="metric">
+                <strong>$FAIL_COUNT</strong>
+                <span>Failed</span>
+            </div>
+
+            <div class="metric">
+                <strong>$REVIEW_COUNT</strong>
+                <span>Review</span>
+            </div>
+
+            <div class="metric">
+                <strong>$UNKNOWN_COUNT</strong>
+                <span>Unknown</span>
+            </div>
+        </div>
+
+        <dl class="system-meta">
+            <div class="meta-row">
+                <dt>Target</dt>
+                <dd>$DISTRIBUTION_NAME</dd>
+            </div>
+
+            <div class="meta-row">
+                <dt>Hostname</dt>
+                <dd>$HOSTNAME</dd>
+            </div>
+
+            <div class="meta-row">
+                <dt>Kernel</dt>
+                <dd>$KERNEL</dd>
+            </div>
+
+            <div class="meta-row">
+                <dt>Root mode</dt>
+                <dd>$ROOT_MODE</dd>
+            </div>
+
+            <div class="meta-row">
+                <dt>Generated</dt>
+                <dd>$GENERATED_AT</dd>
+            </div>
+
+            <div class="meta-row">
+                <dt>Version</dt>
+                <dd>$VERSION</dd>
+            </div>
+        </dl>
+    </aside>
+
+    <section class="card main-card">
+
+
+        <div class="history-section">
+            <div class="history-heading">
+                <h2>Change since previous scan</h2>
+
+                <p>
+                    This section highlights security posture changes between
+                    the current assessment and the most recent earlier report.
+                </p>
+            </div>
+
+            $HISTORY_COMPARISON_HTML
+        </div>
+
+        <h2>Executive summary</h2>
+
+        <p class="executive-text">
+            NextGenAlert completed <strong>$TOTAL_FINDINGS</strong>
+            security check(s) against <strong>$DISTRIBUTION_NAME</strong>.
+            The current assessment produced a score of
+            <strong>$SECURITY_SCORE/100</strong> with an overall
+            <strong>$RISK_LEVEL risk</strong> rating.
+        </p>
+
+        <div class="executive-verdict-section">
+            <div class="executive-verdict-heading">
+                <h2>Executive security verdict</h2>
+
+                <p>
+                    Deployment guidance based on the current configuration
+                    findings, score, severity, and remediation status.
+                </p>
+            </div>
+
+            $SECURITY_VERDICT_HTML
+        </div>
+
+        <div class="compliance-overview">
+            <div class="compliance-overview-heading">
+                <h2>Framework reference alignment</h2>
+
+                <p>
+                    Findings are mapped to related security outcomes and
+                    control areas for planning and reporting purposes.
+                </p>
+            </div>
+
+            $COMPLIANCE_SUMMARY_HTML
+        </div>
+
+        <div class="executive-dashboard">
+            <div class="dashboard-metric dashboard-score">
+                <span class="dashboard-label">Security Score</span>
+                <strong>$SECURITY_SCORE</strong>
+                <small>out of 100</small>
+            </div>
+
+            <div class="dashboard-metric dashboard-grade">
+                <span class="dashboard-label">Security Grade</span>
+                <strong>$SECURITY_GRADE</strong>
+                <small>Weighted assessment</small>
+            </div>
+
+            <div class="dashboard-metric dashboard-risk">
+                <span class="dashboard-label">Risk Level</span>
+                <strong>$RISK_LEVEL</strong>
+                <small>Overall posture</small>
+            </div>
+
+            <div class="dashboard-metric dashboard-checks">
+                <span class="dashboard-label">Checks Performed</span>
+                <strong>$TOTAL_FINDINGS</strong>
+                <small>Security controls</small>
+            </div>
+
+            <div class="dashboard-metric dashboard-pass">
+                <span class="dashboard-label">Passed</span>
+                <strong>$PASS_COUNT</strong>
+                <small>Controls satisfied</small>
+            </div>
+
+            <div class="dashboard-metric dashboard-attention">
+                <span class="dashboard-label">Needs Attention</span>
+                <strong>$FAIL_COUNT</strong>
+                <small>$REVIEW_COUNT additional reviews</small>
+            </div>
+        </div>
+
+
+        <div class="score-projection">
+            <div class="score-projection-heading">
+                <h2>Estimated risk reduction</h2>
+
+                <p>
+                    Projected scores assume the listed controls are fully
+                    remediated and pass during the next scan.
+                </p>
+            </div>
+
+            <div class="score-projection-flow">
+                <div class="projection-step projection-current">
+                    <span>Current Score</span>
+                    <strong>$SECURITY_SCORE</strong>
+                    <small>Current security posture</small>
+                </div>
+
+                <div class="projection-arrow">
+                    <span>+</span>
+                    <strong>$PROJECTED_FIX_NOW_GAIN</strong>
+                </div>
+
+                <div class="projection-step projection-fix-now">
+                    <span>After Fix Now</span>
+                    <strong>$PROJECTED_FIX_NOW_SCORE</strong>
+                    <small>High-risk failures resolved</small>
+                </div>
+
+                <div class="projection-arrow">
+                    <span>+</span>
+                    <strong>$PROJECTED_FIX_SOON_GAIN</strong>
+                </div>
+
+                <div class="projection-step projection-fix-soon">
+                    <span>After Fix Soon</span>
+                    <strong>$PROJECTED_FIX_SOON_SCORE</strong>
+                    <small>Priority failures and reviews resolved</small>
+                </div>
+            </div>
+
+            <p class="projection-disclaimer">
+                These values are planning estimates. Actual results depend
+                on controls passing validation during a new scan. Projected
+                perfect scores are capped at 98 because this assessment cannot
+                account for every operational, environmental, or future risk.
+            </p>
+        </div>
+
+
+        <div class="executive-action-brief">
+            <div class="executive-action-heading">
+                <h2>Executive action brief</h2>
+
+                <p>
+                    A compact view of the most important actions and
+                    validation decisions from this assessment.
+                </p>
+            </div>
+
+            <div class="executive-action-grid">
+                $EXECUTIVE_ACTION_BRIEF_HTML
+            </div>
+        </div>
+
+        <h2>Remediation priorities</h2>
+
+        <div class="priority-grid">
+            $PRIORITY_GROUPS_HTML
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-box">
+                <strong>$CRITICAL_COUNT</strong>
+                <span>Critical findings</span>
+            </div>
+
+            <div class="summary-box">
+                <strong>$HIGH_COUNT</strong>
+                <span>High findings</span>
+            </div>
+
+            <div class="summary-box">
+                <strong>$MEDIUM_COUNT</strong>
+                <span>Medium findings</span>
+            </div>
+
+            <div class="summary-box">
+                <strong>$LOW_COUNT</strong>
+                <span>Low findings</span>
+            </div>
+        </div>
+
+        <h2>Top recommended actions</h2>
+
+        <div class="action-list">
+            $TOP_ACTIONS_HTML
+        </div>
+
+        <h2>Detailed findings</h2>
+
+        <div class="findings">
+            $FINDINGS_HTML
+        </div>
+
+        <div class="disclaimer">
+            <strong>Important:</strong>
+            This report is a point-in-time configuration review.
+            It is not a penetration test or compliance certification.
+            <br><br>
+            <strong>Framework mapping notice:</strong>
+            $COMPLIANCE_DISCLAIMER
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    $PRODUCT_NAME $VERSION |
+    Developed by $DEVELOPER |
+    https://nextgenalert.com
+</footer>
+
+</body>
+</html>
