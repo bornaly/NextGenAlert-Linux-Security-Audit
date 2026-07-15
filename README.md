@@ -1,5 +1,8 @@
 # NextGenAlert Linux Security Audit
 
+![NextGenAlert Linux Security Audit](assets/github/01-hero-banner.png)
+
+
 Professional Linux security auditing with HTML, PDF, and JSON reporting.
 
 **Current release:** `1.0.0-beta.1`
@@ -384,3 +387,20 @@ Follow me on social media:
 💬 Discord: https://discord.gg/FkjR2WFs  
 🐦 X (Twitter): https://x.com/cyberwebpen  
 📘 Facebook: https://www.facebook.com/nextgenthreat
+
+---
+
+## Product Preview
+
+### Executive Dashboard
+
+![NextGenAlert Executive Dashboard](assets/github/02-dashboard.png)
+
+### Security Score
+
+![NextGenAlert Security Score](assets/github/03-security-score.png)
+
+### Executive Verdict
+
+![NextGenAlert Executive Verdict](assets/github/04-executive-verdict.png)
+
