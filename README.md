@@ -5,6 +5,10 @@
 
 Professional Linux security auditing with HTML, PDF, and JSON reporting.
 
+
+**Quick links:** [Download latest release](https://github.com/bornaly/NextGenAlert-Linux-Security-Audit/releases) · [Installation](#installation) · [Report an issue](https://github.com/bornaly/NextGenAlert-Linux-Security-Audit/issues/new)
+
+
 **Current release:** `1.0.0-beta.1`
 
 > NextGenAlert is currently in beta. Test it in a safe environment before using it on production systems.
