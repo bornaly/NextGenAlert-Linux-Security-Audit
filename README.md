@@ -361,6 +361,36 @@ Planned improvements include:
 - Professional and enterprise editions
 
 ---
+## Feedback, Bug Reports, and Feature Requests
+
+NextGenAlert Linux Security Audit is still in beta, and feedback from Linux administrators, security engineers, and self-hosters is welcome.
+
+If you've tested the tool, I'd especially like to hear:
+
+- Did all 34 security checks run correctly on your system?
+- Were the findings and remediation recommendations clear?
+- Were the HTML, PDF, and JSON reports useful?
+- Which additional Linux security checks would you like to see?
+- Did you encounter installation or compatibility issues?
+
+**[Report a bug or suggest an improvement](https://github.com/bornaly/NextGenAlert-Linux-Security-Audit/issues/new)**
+
+When reporting an issue, please include your Linux distribution, version, and relevant error messages.
+
+**Security reminder:** Remove passwords, tokens, public IP addresses, hostnames, and other sensitive information before sharing logs or security reports.
+
+Even a short report about what worked or didn't work is helpful.
+
+## Professional Security Review
+
+The open-source scanner is free to use.
+
+For organizations or administrators who want additional help interpreting findings and prioritizing remediation, an optional professional security review is available.
+
+**[Learn more about NextGenAlert Security Review](https://nextgenalert.com/products/linux-security-audit/)**
+
+This service is separate from the free open-source tool.
+---
 
 ## License
 
